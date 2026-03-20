@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Student</title>
+  <!-- Link to external CSS -->
+   <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/logo1.ico') }}">
+       <link rel="shortcut icon" href="{{ url_for('static', filename='images/logo1.ico') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/edit_student.css') }}">
+</head>
+
+<body>
+
+  <!-- Top bar with Back and Logout -->
+  <div class="top-bar">
+    <a href="/admin-dashboard" class="back-link">⬅ Back</a>
+    <a href="/logout" class="logout-button">Logout</a>
+  </div>
+
+  <!-- Form container -->
+  <div class="form-container">
+
+    <!-- Flash message -->
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <div class="flash-message">
+      {{ messages[0] }}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <h1>Edit Student</h1>
+
+    <form method="POST" action="/update-student/{{ student._id }}">
+      <label>Username</label>
+      <input name="username" value="{{ student.username }}" required>
+
+      <label>Date of Birth</label>
+      <input type="date" name="dob" value="{{ student.dob }}" required>
+
+      <label>Password</label>
+      <input name="password" value="{{ student.password }}" required>
+
+      <label>Register Number</label>
+      <input name="reg_no" value="{{ student.reg_no }}" required>
+
+      <label>Department</label>
+      <input name="department" value="{{ student.department }}" required>
+
+      <label>Phone Number</label>
+      <input name="phone" value="{{ student.phone }}" required>
+
+      <label>Attendance %</label>
+      <input type="number" name="attendance" value="{{ student.attendance|default(0) }}" min="0" max="100"
+        required>
+
+      <label>Internal Marks</label>
+      <input type="number" name="internal_marks" value="{{ student.internal_marks|default(0) }}" min="0" max="100"
+        required>
+
+      <label>Assignment Score</label>
+      <input type="number" name="assignment_score" value="{{ student.assignment_score|default(0) }}" min="0" max="100"
+        required>
+
+      <button type="submit">Update Student</button>
+    </form>
+  </div>
+
+</body>
+
+</html>

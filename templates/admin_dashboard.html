@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/logo1.ico') }}">
+       <link rel="shortcut icon" href="{{ url_for('static', filename='images/logo1.ico') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <h1>Admin Dashboard</h1>
+
+    <!-- Logout button top-left -->
+    <a href="/logout" class="logout-btn" onclick="return confirm('Are you sure you want to logout?')">Logout</a>
+
+    <!-- Add Student Form -->
+    <h2>Add Student</h2>
+    <form method="POST" action="/add-student" class="add-student-form">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="date" name="dob" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <input type="text" name="reg_no" placeholder="Register Number" required>
+        <input type="text" name="department" placeholder="Department" required>
+        <input type="text" name="phone" placeholder="Phone Number" required>
+        <input type="number" name="attendance" placeholder="Attendance %" min="0" max="100" required>
+        <input type="number" name="internal_marks" placeholder="Internal Marks" min="0" max="100" required>
+        <input type="number" name="assignment_score" placeholder="Assignment Score" min="0" max="100" required>
+        <button type="submit">Add Student</button>
+    </form>
+
+    <!-- Students Table -->
+    <h2>Students List</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th> <!-- Serial Number -->
+                <th>Username</th>
+                <th>DOB</th>
+                <th>Password</th>
+                <th>Register No</th>
+                <th>Department</th>
+                <th>Phone</th>
+                <th>Attendance</th>
+                <th>Marks</th>
+                <th>Assignment</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ loop.index }}</td> <!-- Serial number starting from 1 -->
+                <td>{{ s.username }}</td>
+                <td>{{ s.dob }}</td>
+                <td>{{ s.password }}</td>
+                <td>{{ s.reg_no }}</td>
+                <td>{{ s.department }}</td>
+                <td>{{ s.phone }}</td>
+                <td>{{ s.attendance|default(0) }}%</td>
+                <td>{{ s.internal_marks|default(0) }}</td>
+                <td>{{ s.assignment_score|default(0) }}</td>
+                <td>
+                    <a href="/edit-student/{{ s._id }}" class="table-btn edit-btn">Edit</a>
+                    <a href="/delete-student/{{ s._id }}" class="table-btn delete-btn"
+                        onclick="return confirm('Are you sure you want to delete this student?')">Delete</a>
+                    <a href="/view-student/{{ s._id }}" class="table-btn view-btn">View</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+
+</html>

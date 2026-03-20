@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EduAcademy Login</title>
+   <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/logo1.ico') }}">
+       <link rel="shortcut icon" href="{{ url_for('static', filename='images/logo1.ico') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+<div class="page">
+
+    <!-- LEFT PANEL --> 
+    <div class="left">
+        <h1>Welcome to <span>EduAcademy</span></h1>
+        <p class="subtitle">Collage Management System</p>
+        <p class="subtitle">Empowering smart students with knowledge, discipline, and innovation.</p>
+        <p class="description">Learn smarter. Grow faster. Achieve more.</p>
+
+        <div class="menu">
+            <div class="item">1️⃣ Analysis Student Academic And Track Student Activities</div>
+            <div class="item">2️⃣ Secure Student & Admin Access</div>
+            <div class="item">3️⃣ Manage Academic Data Easily</div>
+        </div>
+        <p>📌Smart Student Performance
+         Track and enhance student progress with ease.
+          Log in to view personalized performance reports,
+           attendance records, and academic insights at a glance.</p> <br>
+           <p>📌Monitor, assess, and improve student outcomes with EduAcademy’s intuitive analytics dashboard.</p><br>
+           <p>📌EduAcademy – Unlock insights into student performance, attendance, and progress with smart analytics.</p>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right">
+        <div class="login-card">
+            <h2>EduAcademy Login</h2>
+
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                <div class="flash">{{ messages[0] }}</div>
+              {% endif %}
+            {% endwith %}
+
+            <!-- Tabs for Student/Admin -->
+            <div class="tabs">
+                <button type="button" onclick="setRole('student')" class="active">Student</button>
+                <button type="button" onclick="setRole('admin')">Admin</button>
+            </div>
+
+            <form method="POST">
+                <input type="hidden" name="role" id="role" value="student">
+
+                <input type="text" name="username" placeholder="Username" required>
+                <!-- <label for="dob">Date of Birth:</label> -->
+              <input 
+              type="text" 
+              id="dob" 
+              name="dob" 
+              placeholder="DD-MM-YYYY" 
+              onfocus="this.type='date'" 
+              onblur="if(!this.value)this.type='text'" 
+              required
+                 >
+               <div style="position: relative; width: 100%; max-width: 300px;">
+               <input 
+               type="password" 
+                id="password" 
+               name="password" 
+                placeholder="Password" 
+               style="width: 100%; padding-right: 35px; padding: 10px; font-size: 14px; border: 1px solid #ccc; border-radius: 5px;"
+             required>
+         <span 
+         id="togglePassword" 
+         style="position: absolute; top: 35%; right: 10px; transform: translateY(-50%); cursor: pointer; font-size: 16px; color: #555;"
+         >👁️</span>
+        </div>
+
+                <div class="links">
+                    <a href="/forgot-password" class="pass">Forgot Password?</a>
+                    <a href="/new-admin" >New Admin</a>
+                </div>
+
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function setRole(role){
+    const dobInput = document.getElementById("dob");
+    const roleInput = document.getElementById("role");
+    roleInput.value = role;
+
+    if(role === "admin"){
+        dobInput.style.display = "none";   // hide visually
+        dobInput.value = "";                // clear value
+        dobInput.removeAttribute("required"); // remove required for admin
+    } else {
+        dobInput.style.display = "block";
+        dobInput.setAttribute("required", ""); // add required for student
+    }
+
+    const buttons = document.querySelectorAll(".tabs button");
+    buttons.forEach(btn => btn.classList.remove("active"));
+    event.target.classList.add("active");
+}
+
+
+
+  const togglePassword = document.getElementById('togglePassword');
+  const passwordInput = document.getElementById('password');
+
+  togglePassword.addEventListener('click', () => {
+      if(passwordInput.type === 'password') {
+          passwordInput.type = 'text';
+          togglePassword.textContent = '🙈'; // optional: change icon
+      } else {
+          passwordInput.type = 'password';
+          togglePassword.textContent = '👁️';
+      }
+  });
+</script>
+       <!-- Direct alert if 'alert' variable exists -->
+    {% if alert %}
+        <script>
+            alert("{{ alert }}");
+        </script>
+    {% endif %}
+</html>

@@ -1,0 +1,112 @@
+/* ===== Body & Background ===== */
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #5992ce, #ffffff); /* Soft background */
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center; /* horizontal center */
+    align-items: center;     /* vertical center */
+    position: relative;      /* for absolute back-link */
+    color: #333;
+}
+
+/* ===== Back Link Top-Right ===== */
+a.back-link {
+    position: absolute;
+    top: 20px;
+    right: 20px;            /* move to top-right */
+    text-decoration: none;
+    color: #1976d2;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+a.back-link:hover {
+    color: #0d47a1;
+}
+
+/* ===== Form Container ===== */
+.form-container {
+    background: #fff;
+    padding: 35px 40px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+/* ===== Header ===== */
+h2 {
+    color:#1976d2
+    
+}
+
+/* ===== Inputs ===== */
+form input {
+    width: 100%;
+    padding: 12px 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+form input:focus {
+    border-color: #1976d2;
+    outline: none;
+    box-shadow: 0 0 8px rgba(25, 118, 210, 0.3);
+}
+
+/* ===== Submit Button ===== */
+form button {
+    width: 100%;
+    padding: 12px 0;
+    background-color: #1976d2;
+    color: #fff;
+    font-weight: bold;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+form button:hover {
+    background-color: #115293;
+    transform: translateY(-2px);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 500px) {
+    .form-container {
+        padding: 25px 20px;
+    }
+}
+/* ===== Back to Login Button Top-Right ===== */
+a.back-link {
+    position: absolute;
+    top: 20px;
+    right: 20px;            /* top-right corner */
+    text-decoration: none;
+    background-color: #1976d2;
+    color: #fff;
+    font-weight: bold;
+    padding: 10px 18px;
+    border-radius: 8px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+a.back-link:hover {
+    background-color: #115293;
+    transform: translateY(-2px);
+}
